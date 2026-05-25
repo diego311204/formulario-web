@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registro Exitoso</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 50px 40px;
+      text-align: center;
+      max-width: 460px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .icon { font-size: 4rem; margin-bottom: 16px; }
+    h1 { color: #0f3460; font-size: 1.6rem; margin-bottom: 10px; }
+    p  { color: #6b7280; font-size: 0.95rem; line-height: 1.6; }
+    .actions { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+    a.btn {
+      display: block;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    a.btn:hover { opacity: 0.85; }
+    .btn-primary { background: linear-gradient(135deg,#0f3460,#533483); color: white; }
+    .btn-secondary { border: 2px solid #0f3460; color: #0f3460; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="icon">✅</div>
+          <h1>{{ message }}</h1>
+        {% endfor %}
+      {% else %}
+        <div class="icon">✅</div>
+        <h1>¡Registro Exitoso!</h1>
+      {% endif %}
+    {% endwith %}
+    <p>Tu cuenta ha sido creada correctamente y tus datos han sido guardados en la base de datos.</p>
+    <div class="actions">
+      <a href="/" class="btn btn-primary">Registrar otro usuario</a>
+      <a href="/usuarios" class="btn btn-secondary">Ver todos los registros</a>
+    </div>
+  </div>
+</body>
+</html>

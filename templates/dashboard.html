@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel Principal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      margin: 0;
+    }
+
+    .navbar {
+      background-color: #4a90d9;
+      color: white;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar span { font-weight: bold; font-size: 1rem; }
+
+    .navbar-links { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+    .navbar-links a {
+      color: white;
+      text-decoration: none;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 5px 12px;
+      border-radius: 4px;
+    }
+    .navbar-links a:hover { background: rgba(255,255,255,0.35); }
+
+    .contenido {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+
+    .bienvenida {
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .bienvenida h2 { color: #333; margin-bottom: 4px; }
+    .bienvenida p  { color: #666; font-size: 0.9rem; }
+
+    .flash {
+      padding: 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .flash.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    .flash.error   { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+    .opciones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .opcion {
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 20px;
+      text-decoration: none;
+      color: #333;
+      display: block;
+    }
+    .opcion:hover { background: #f5f5f5; border-color: #4a90d9; }
+
+    .opcion .icono { font-size: 1.8rem; margin-bottom: 8px; }
+    .opcion .titulo { font-weight: bold; font-size: 0.95rem; margin-bottom: 4px; }
+    .opcion .desc { font-size: 0.82rem; color: #666; }
+
+    @media (max-width: 480px) {
+      .opciones { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <span>Sistema de Registro</span>
+  <div class="navbar-links">
+    <span>{{ session.usuario_nombre }} {{ session.usuario_apellido }}</span>
+    <a href="/logout">Cerrar sesion</a>
+  </div>
+</nav>
+
+<div class="contenido">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="bienvenida">
+    <h2>Bienvenido, {{ session.usuario_nombre }}!</h2>
+    <p>Sesion iniciada como <strong>{{ session.usuario_email }}</strong></p>
+  </div>
+
+  <div class="opciones">
+    <a href="/usuarios" class="opcion">
+      <div class="icono">👥</div>
+      <div class="titulo">Ver Usuarios</div>
+      <div class="desc">Ver todos los usuarios registrados.</div>
+    </a>
+    <a href="/nuevo" class="opcion">
+      <div class="icono">📋</div>
+      <div class="titulo">Nuevo Registro</div>
+      <div class="desc">Agregar un nuevo usuario al sistema.</div>
+    </a>
+    <a href="/juego" class="opcion">
+      <div class="icono">🎮</div>
+      <div class="titulo">Jugar Contra-X</div>
+      <div class="desc">Accede al juego para usuarios registrados.</div>
+    </a>
+    <a href="/logout" class="opcion">
+      <div class="icono">🚪</div>
+      <div class="titulo">Cerrar Sesion</div>
+      <div class="desc">Salir del sistema.</div>
+    </a>
+  </div>
+
+</div>
+</body>
+</html>
